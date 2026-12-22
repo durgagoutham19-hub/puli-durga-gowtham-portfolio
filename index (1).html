@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puli Durga Gowtham | Data Science & AI Portfolio</title>
+<meta name="description" content="Puli Durga Gowtham — B.Tech CSE Data Science student building practical applications with Python, AI and Machine Learning.">
+<style>
+  :root{--bg:#f5f7f4;--panel:#ffffff;--ink:#17251e;--muted:#64736a;--line:#dce5de;--accent:#18734b}
+  [data-mode="night"]{--bg:#07110b;--panel:#0d1c12;--ink:#d8f5d0;--muted:#8fb58c;--line:#254530;--accent:#8dff6a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
+  .mono,nav,button,.tag,.kicker{font-family:ui-monospace,Consolas,Menlo,monospace}
+  nav{position:fixed;left:0;top:0;bottom:0;width:190px;border-right:1px solid var(--line);background:var(--panel);padding:28px 20px;display:flex;flex-direction:column;gap:14px;z-index:5;font-size:.85rem}
+  nav a{color:var(--muted);text-decoration:none;border-left:3px solid transparent;padding-left:10px}
+  nav a.on,nav a:hover{color:var(--ink);border-color:var(--accent)}
+  button{cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--ink);padding:8px 14px;font-size:.82rem}
+  button:hover,button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  #mode{margin-top:auto}
+  main{margin-left:190px}
+  section{padding:72px 6vw;border-bottom:1px dashed var(--line)}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:26px;font-weight:400}
+  .kicker{color:var(--accent);font-size:.78rem;letter-spacing:.12em}
+  .muted{color:var(--muted)}
+  p+p{margin-top:14px}
+  .view{position:relative;min-height:88vh;margin:24px;padding:60px 7vw;display:flex;flex-direction:column;justify-content:center;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 85% 20%,rgba(24,115,75,.13),transparent 30%),linear-gradient(135deg,#fff 0%,#f3f8f4 100%);box-shadow:0 24px 70px rgba(23,37,30,.08)}
+  .view::before,.view::after{content:"";position:absolute;width:44px;height:44px;border:4px solid var(--ink)}
+  .view::before{top:12px;left:12px;border-right:0;border-bottom:0}
+  .view::after{bottom:12px;right:12px;border-left:0;border-top:0}
+  .hud{position:absolute;top:24px;right:28px;font-size:.78rem}
+  .rec{color:var(--accent);animation:blink 1.4s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .detect{position:relative;align-self:flex-start;border:0;border-left:4px solid var(--accent);padding:12px 0 12px 24px;background:transparent;animation:lock .9s ease-out}
+  .detect span{display:block;position:static;background:transparent;color:var(--accent);font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;padding:0 0 14px;white-space:nowrap}
+  @keyframes lock{from{transform:scale(1.15);opacity:0}}
+  h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(2.8rem,8vw,6.2rem);line-height:.98;letter-spacing:-.065em;font-weight:750}
+  .view>p{max-width:620px;margin-top:28px;background:transparent;font-family:Arial,Helvetica,sans-serif;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .hero-meta span{border:1px solid var(--line);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.75);font: .78rem Arial,sans-serif;color:var(--muted)}
+  .two{display:grid;grid-template-columns:2fr 1fr;gap:36px}
+  dl{border:1px solid var(--line);background:var(--panel);padding:20px;align-self:start}
+  dt{font-size:.72rem;color:var(--accent);text-transform:uppercase}
+  dd{margin-bottom:12px}
+  .trail{border-left:2px dashed var(--ink);padding-left:30px;display:grid;gap:34px}
+  .stop{position:relative}
+  .stop::before{content:"";position:absolute;left:-39px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+  .stop ul{margin:10px 0 0 18px}
+  .explorer{display:grid;grid-template-columns:260px 1fr;gap:20px}
+  .tabs{display:grid;gap:10px;align-content:start}
+  .tabs button{text-align:left;padding:14px}
+  .screen{border:2px solid var(--ink);background:var(--panel);padding:30px;min-height:300px}
+  .screen h3{font-size:1.6rem;font-weight:400;margin:8px 0 12px}
+  .screen ul{margin:14px 0 0 18px}
+  .tag{display:inline-block;border:1px solid var(--line);padding:3px 10px;margin:14px 6px 0 0;font-size:.75rem}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 26px}
+  .chips .tag{margin:0;font-size:.82rem;padding:8px 14px}
+  .chips button.tag{border-color:var(--ink)}
+  .chips span.tag{border-style:dashed}
+  #found{min-height:2em}
+  .stamps{display:flex;flex-wrap:wrap;gap:24px}
+  .stamp{width:190px;height:190px;border:4px double var(--accent);border-radius:50%;display:grid;place-content:center;text-align:center;padding:22px;transform:rotate(-6deg);transition:transform .3s}
+  .stamp:nth-child(2){transform:rotate(5deg)}
+  .stamp:hover{transform:rotate(0) scale(1.06)}
+  .post{display:grid;grid-template-columns:1fr 1fr;gap:30px;border:1px solid var(--line);background:var(--panel);padding:28px}
+  form{display:grid;gap:12px}
+  input,textarea{font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;width:100%}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .links a{color:var(--ink);border:1px solid var(--ink);padding:8px 14px;text-decoration:none;font-size:.9rem}
+  footer{padding:26px 6vw;font-size:.85rem}
+  @media (max-width:800px){
+    main{margin:0;padding-top:0}
+    .two,.explorer,.post{grid-template-columns:1fr}
+    .view{margin:12px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header class="view">
+    <div class="hud mono"><span class="rec">● REC</span> CAM-01 · <span id="clock"></span></div>
+    <div class="detect"><span class="mono">DATA SCIENCE · AI · INNOVATION</span><h1>Puli Durga<br>Gowtham</h1></div>
+    <p>B.Tech CSE (Data Science) student passionate about building useful technology with Python, Artificial Intelligence and Machine Learning. I turn ideas into practical, data-driven applications.</p>
+    <div class="hero-meta"><span>Python</span><span>AI &amp; Machine Learning</span><span>Full-Stack Development</span><span>Vijayawada, India</span></div>
+  </header>
+
+  <section id="about"><h2>About me</h2>
+    <div class="two">
+      <div>
+        <p>I am a B.Tech student specialising in Computer Science and Engineering (Data Science).</p>
+        <p>I work with Python, Machine Learning, Artificial Intelligence and Full-Stack development.</p>
+        <p>I enjoy understanding real-world problems and exploring how data and technology can help solve them.</p>
+        <p>My project work covers wildlife monitoring, aquaculture and livestock health, and student mental wellness.</p>
+        <p>I am interested in the complete process of building an application, from understanding the problem to developing and presenting a solution.</p>
+        <p>I like learning by building practical projects and improving them step by step.</p>
+        <p>I am continuously strengthening my programming, analytical thinking and problem-solving skills.</p>
+        <p>I am also interested in emerging areas such as Generative AI and new developments in intelligent systems.</p>
+        <p>I value clear communication, consistent learning and teamwork while working on technical tasks.</p>
+        <p>My goal is to grow as a Data Science and AI professional and contribute to useful technology projects.</p>
+      </div>
+      <dl><dt>Based in</dt><dd>Vijayawada, Andhra Pradesh</dd><dt>Studying</dt><dd>B.Tech CSE (Data Science)</dd><dt>Interests</dt><dd>Data Science and AI</dd></dl>
+    </div>
+  </section>
+
+  <section id="experience"><h2>Experience and education</h2>
+    <div class="trail">
+      <div class="stop">
+        <p class="kicker">JULY 2026 TO SEPT 2026</p>
+        <h3>Virtual Intern, Infosys Springboard 7.0</h3>
+        <p>Worked as a Virtual Intern in the Infosys Springboard 7.0 programme from July 2026 to September 2026.</p>
+        <p>The internship project focused on an AI-based Wildlife Population Intelligence System for wildlife monitoring and biodiversity analysis.</p>
+        <ul>
+          <li>Worked on a project that applies AI and data-driven methods to wildlife monitoring.</li>
+          <li>Implemented species recognition features for wildlife image analysis.</li>
+          <li>Implemented features for recording and managing wildlife observations.</li>
+          <li>Worked on population intelligence features to support biodiversity analysis.</li>
+          <li>Used Python for programming and application development tasks.</li>
+          <li>Explored Computer Vision concepts for analysing wildlife images.</li>
+          <li>Used FastAPI in the backend application workflow.</li>
+          <li>Worked with React for the user-interface side of the project.</li>
+          <li>Used SQL-related database concepts for storing and working with application data.</li>
+          <li>Gained practical experience connecting AI concepts with a full-stack application.</li>
+        </ul>
+      </div>
+      <div class="stop">
+        <p class="kicker">SEPT 2024 TO SEPT 2028</p><h3>B.Tech in CSE (Data Science)</h3>
+        <p>Paludugu Parvathi Devi College of Engineering and Technology.</p>
+        <ul>
+          <li>Specialisation: Computer Science and Engineering – Data Science.</li>
+          <li>Current academic programme: Bachelor of Technology.</li>
+          <li>CGPA recorded in this portfolio: 7.40.</li>
+          <li>Building a foundation in computing, programming and data-oriented problem solving.</li>
+          <li>Developing practical skills through academic and personal projects.</li>
+        </ul>
+      </div>
+      <div class="stop">
+        <p class="kicker">JUNE 2022 TO MAY 2024</p><h3>Intermediate (MPC)</h3>
+        <p>Sri Chaitanya Junior College.</p>
+        <ul>
+          <li>Studied the Mathematics, Physics and Chemistry stream.</li>
+          <li>Percentage recorded in this portfolio: 80.1%.</li>
+          <li>Strengthened analytical and quantitative foundations.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects"><h2>Projects</h2>
+    <div class="explorer"><div class="tabs" id="tabs"></div><article class="screen" id="screen" aria-live="polite"></article></div>
+  </section>
+
+  <section id="skills"><h2>Skills</h2>
+    <p class="muted">Select a skill with a solid border to see where I used it.</p>
+    <h3>Programming and AI</h3>
+    <p>My core technical interests are programming, data-driven problem solving and intelligent applications.</p>
+    <div class="chips"><button class="tag" aria-pressed="false">Python</button><button class="tag" aria-pressed="false">Artificial Intelligence</button><button class="tag" aria-pressed="false">Machine Learning</button><span class="tag">Computer Vision</span><span class="tag">Data Analysis</span></div>
+    <h3>Frameworks and web</h3>
+    <p>I use backend and frontend technologies to explore how models and application features can be delivered to users.</p>
+    <div class="chips"><button class="tag" aria-pressed="false">FastAPI</button><button class="tag" aria-pressed="false">React</button><span class="tag">Flask</span><span class="tag">Streamlit</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">SQL</span></div>
+    <h3>How I apply these skills</h3>
+    <ul>
+      <li>Write Python code for data and application workflows.</li>
+      <li>Explore machine-learning approaches for prediction tasks.</li>
+      <li>Connect frontend interfaces with backend APIs.</li>
+      <li>Organise project information and communicate results clearly.</li>
+    </ul>
+    <p id="found" class="mono" aria-live="polite"></p>
+  </section>
+
+  <section id="certificates"><h2>Certificates</h2>
+    <div class="stamps"><div class="stamp">Salesforce Certified Agentforce Specialist</div><div class="stamp">Claude 101<br>Generative AI</div><div class="stamp">Python and Machine Learning</div></div>
+    <div style="margin-top:28px;max-width:760px">
+      <p>These learning credentials reflect my interest in building practical technology skills.</p>
+      <ul style="margin:12px 0 0 20px">
+        <li><strong>Salesforce Certified Agentforce Specialist:</strong> a credential in the Salesforce Agentforce area.</li>
+        <li><strong>Claude 101 – Generative AI:</strong> introductory learning in Generative AI.</li>
+        <li><strong>Python and Machine Learning:</strong> learning focused on programming and machine-learning fundamentals.</li>
+      </ul>
+      <p style="margin-top:14px">I aim to keep learning and apply new concepts through hands-on projects.</p>
+    </div>
+  </section>
+
+  <section id="contact"><h2>Contact me</h2>
+    <div class="post">
+      <div>
+        <p>I am open to internships, collaborative projects and entry-level opportunities related to Data Science, Python, AI and Machine Learning.</p>
+        <p>If you are working on an interesting technology project, would like to discuss an idea, or have an opportunity that matches my learning interests, feel free to contact me.</p>
+        <p>I welcome professional connections, feedback on my projects and opportunities to learn from experienced teams.</p>
+        <p class="mono" id="mail">durgagoutham19@gmail.com</p>
+        <div class="links">
+          <button id="copy">Copy email</button>
+          <a href="https://github.com/durgagoutham19-hub" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/durga-gowtham-puli-1704a8375" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <form id="form">
+        <input name="name" placeholder="Your name" aria-label="Your name" required>
+        <input name="subject" placeholder="Subject" aria-label="Subject" required>
+        <textarea name="message" rows="4" placeholder="Message" aria-label="Message" required></textarea>
+        <button type="submit">Write in Gmail</button>
+        <small class="muted">Opens Gmail with your message filled in. Press Send there.</small>
+      </form>
+    </div>
+  </section>
+  <footer class="mono">© <span id="year"></span> Durga Gowtham</footer>
+</main>
+
+<script>
+const EMAIL = "durgagoutham19@gmail.com";
+const $ = id => document.getElementById(id);
+
+// ===== EDIT PROJECTS HERE (add code: "https://..." to show a code link) =====
+const PROJECTS = [
+  { name: "Wildlife Population Intelligence", type: "Internship project",
+    text: "An AI-based application concept focused on wildlife species recognition, wildlife observation management, population monitoring and biodiversity intelligence.",
+    points: [
+      "Designed around wildlife monitoring and biodiversity analysis use cases",
+      "Includes species recognition features using image-analysis concepts",
+      "Includes workflows for recording wildlife observations",
+      "Includes population intelligence features to organise monitoring information",
+      "Uses Python and Computer Vision concepts",
+      "Uses FastAPI for backend API development",
+      "Uses React for the frontend application",
+      "Includes SQL/database technology in the application stack",
+      "Connects AI capabilities with a practical full-stack workflow",
+      "Developed as the Infosys Springboard 7.0 internship project"
+    ],
+    tags: ["Python", "Machine Learning", "Artificial Intelligence", "Computer Vision", "FastAPI", "React", "SQL"], code: "" },
+  { name: "Aquaculture and Livestock Optimisation", type: "Project",
+    text: "An AI-based project idea for supporting aquaculture and livestock management through disease-risk assessment and feed optimisation.",
+    points: [
+      "Focuses on practical challenges in fish and livestock management",
+      "Uses environmental and feeding information as model inputs",
+      "Explores disease-risk prediction with machine-learning methods",
+      "Aims to support timely attention to possible health risks",
+      "Explores feed optimisation based on available input parameters",
+      "Considers water-quality factors for aquaculture use cases",
+      "Can present understandable results to support user decisions",
+      "Brings data analysis and AI concepts into an agriculture-related domain",
+      "Designed as a decision-support concept rather than a replacement for expert advice",
+      "Can be extended with additional datasets and field observations"
+    ],
+    tags: ["Python", "Machine Learning", "Artificial Intelligence", "Data Analysis"], code: "" },
+  { name: "Student Mental Health and Wellness Agent", type: "Project",
+    text: "A learning-focused machine-learning prototype for student risk screening with a conversational wellness assistant. It is not a clinical or diagnostic tool.",
+    points: [
+      "Explores student mental-wellness data as a machine-learning problem",
+      "Uses a dataset for model training and evaluation",
+      "Compares multiple classification algorithms",
+      "Explores risk prediction from the available input features",
+      "Includes an ensemble-based prediction approach",
+      "Provides a Flask REST API for application communication",
+      "Uses a React frontend for user interaction",
+      "Includes a keyword-based conversational wellness response feature",
+      "Aims to present supportive information in an accessible interface",
+      "Designed for educational demonstration only, not diagnosis or treatment"
+    ],
+    tags: ["Python", "Machine Learning", "Artificial Intelligence", "Flask", "React", "Data Analysis"], code: "" }
+];
+
+function show(i) {
+  const p = PROJECTS[i];
+  $("screen").innerHTML =
+    `<p class="kicker">SIGHTING 0${i + 1} · ${p.type.toUpperCase()}</p><h3>${p.name}</h3><p>${p.text}</p>` +
+    `<ul>${p.points.map(x => `<li>${x}</li>`).join("")}</ul>` +
+    p.tags.map(t => `<span class="tag">${t}</span>`).join("") +
+    (p.code ? `<p><a style="color:inherit" href="${p.code}" target="_blank" rel="noopener">View code</a></p>` : "");
+  [...$("tabs").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+}
+PROJECTS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.textContent = p.name;
+  b.onclick = () => show(i);
+  $("tabs").appendChild(b);
+});
+show(0);
+
+const chips = document.querySelectorAll("button.tag");
+chips.forEach(chip => chip.onclick = () => {
+  chips.forEach(c => c.setAttribute("aria-pressed", c === chip));
+  const used = PROJECTS.filter(p => p.tags.includes(chip.textContent)).map(p => p.name);
+  $("found").textContent = chip.textContent + " → " + used.join(" · ");
+});
+
+$("mode").onclick = () => {
+  const night = document.documentElement.dataset.mode !== "night";
+  document.documentElement.dataset.mode = night ? "night" : "";
+  $("mode").textContent = night ? "Day mode" : "Night vision";
+};
+
+const tick = () => $("clock").textContent = new Date().toLocaleTimeString("en-IN");
+tick(); setInterval(tick, 1000);
+$("year").textContent = new Date().getFullYear();
+
+const links = document.querySelectorAll("nav a");
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+}), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("section").forEach(s => spy.observe(s));
+
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(EMAIL); $("copy").textContent = "Copied"; }
+  catch { getSelection().selectAllChildren($("mail")); $("copy").textContent = "Press Ctrl+C"; }
+};
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL +
+    "&su=" + encodeURIComponent(f.get("subject")) +
+    "&body=" + encodeURIComponent(f.get("message") + "\n\nFrom: " + f.get("name"));
+  if (!window.open(url, "_blank")) location.href = url;
+};
+</script>
+</body>
+</html>
