@@ -1,11 +1,6 @@
 Hello! I'm **Durga Gowtham**, a passionate student interested in technology, programming, web development, Artificial Intelligence, and Data Science.
 
-This repository contains my personal portfolio website, where I showcase my skills, projects, education, certifications, and achievements.
-
-## 🚀 Portfolio Website
-
-**Live Website:**  
-https://durgagoutham19-hub.github.io/puli-durga-gowtham-portfolio/
+This repository contains my personal portfolio website, where I showcase my skills, projects, education, certifications, and achievements
 
 ## ✨ Features
 
